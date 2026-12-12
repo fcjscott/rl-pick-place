@@ -1,0 +1,21 @@
+# M2 warm-up: PPO on FetchReach. No HER: it needs a replay buffer, and PPO has none.
+experiment: m2-fetchreach
+milestone: M2
+env: reach
+algo: ppo
+rewards: [sparse, dense]
+total_timesteps: 300000         # first guess; fix it from scripts/throughput.py
+n_envs: 4                       # parallel envs; PPO collects n_envs * n_steps per update
+
+model:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+
+tune:
+  learning_rate: [0.0001, 0.0003, 0.001]

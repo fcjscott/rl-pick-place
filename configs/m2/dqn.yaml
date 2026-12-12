@@ -1,0 +1,22 @@
+# M2 warm-up: DQN on FetchReach, through the E1 discrete action wrapper.
+experiment: m2-fetchreach
+milestone: M2
+env: reach
+algo: dqn
+rewards: [sparse, her, dense]
+total_timesteps: 100000         # first guess; fix it from scripts/throughput.py
+discrete_step: 0.5              # passed to DiscreteActions(step_size=...)
+
+model:
+  learning_rate: 0.001
+  buffer_size: 1000000
+  batch_size: 256
+  learning_starts: 1000
+  gamma: 0.95
+  train_freq: 1
+  target_update_interval: 1000
+  exploration_fraction: 0.3
+  exploration_final_eps: 0.05
+
+tune:
+  learning_rate: [0.0003, 0.001, 0.003]

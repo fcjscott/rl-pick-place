@@ -1,0 +1,13 @@
+# Shared by every algorithm so the comparison is fair. Change values here, never per
+# algorithm (see "Fair-comparison rules" in CLAUDE.md).
+net_arch: [256, 256]
+
+eval:
+  freq: 2000            # env steps between evaluations during training
+  episodes: 20          # episodes per evaluation during training
+  final_episodes: 100   # deterministic episodes in the final evaluation (primary metric)
+  seed: 10000           # eval episode i uses seed 10000 + i, in every run
+
+her:
+  n_sampled_goal: 4
+  goal_selection_strategy: future

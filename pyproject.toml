@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Needed from milestone M2 onward (training).
-train = ["stable-baselines3>=2.3", "tensorboard"]
+train = ["stable-baselines3>=2.3", "tensorboard", "mlflow", "pyyaml", "pandas"]
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]

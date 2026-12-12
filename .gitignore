@@ -5,3 +5,6 @@ __pycache__/
 results/*
 !results/.gitkeep
 .DS_Store
+mlruns/
+mlartifacts/
+mlflow.db

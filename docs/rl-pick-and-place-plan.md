@@ -8,6 +8,7 @@ Status: plan only, nothing implemented yet. 2026-11-21: reverted to the single-t
 - All three algorithms run on it and are compared afterwards.
 - Library-first: Stable-Baselines3, then single-file re-implementations.
 - Compute: local Apple laptop, CPU only. 3 seeds per cell; long runs overnight.
+- Experiment tracking: MLflow, local store. It is the source for plots and the scorecard. Its learning-worthy parts are exercises (E2, E4, E5, E11 in `rl-milestones.md`).
 
 ## Known bias (accepted)
 
@@ -60,12 +61,13 @@ rl-pick-place/
   algos/          Phase 4 single-file implementations (dqn.py, sac.py, ppo.py)
   scripts/        train.py, evaluate.py, plot.py, record_video.py
   results/        CSV logs, plots, checkpoints
+  (MLflow store)  local tracking store, not tracked by git
   tests/          wrapper and smoke tests
   notes/          hypotheses and per-experiment findings
 ```
 
 Phases:
-0. Setup: Python env on macOS, `pip install gymnasium-robotics stable-baselines3`, logging, seeding, smoke test with video.
+0. Setup: Python env on macOS, `pip install gymnasium-robotics stable-baselines3 mlflow`, logging, seeding, smoke test with video.
 1. Warm-up on FetchReach: all three algorithms end to end; validate wrappers and eval; small equal tuning pass; measure steps/second to fix budgets.
 2. SAC + HER on FetchPickAndPlace.
 3. Fill the matrix for PPO and DQN and the remaining SAC cells.

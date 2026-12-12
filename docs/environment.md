@@ -48,7 +48,7 @@ Four numbers in [-1, 1]: `dx, dy, dz, gripper`.
 
 Something to notice in `results/reward_comparison.png`: the dense reward is also flat while
 the arm is reaching for the block, because it measures block-to-goal distance only. Dense
-does not mean informative everywhere. Exercise E2 (shaped reward) is about fixing that.
+does not mean informative everywhere. Exercise E3 (shaped reward) is about fixing that.
 
 ## Baselines measured in this repo (run them yourself to confirm on your machine)
 
